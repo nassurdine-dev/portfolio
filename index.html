@@ -998,36 +998,65 @@ footer {
   #hero::before, #hero::after { display: none; }
 
   .hero-content {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    padding: 36px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 28px 24px;
     text-align: center;
   }
 
+  /* Mobile order: name → title → photo → pitch → actions */
   .hero-left {
-    order: 2;
+    display: contents;
   }
 
   .hero-right {
-    order: 1;
+    display: contents;
   }
 
   .hero-name {
-    font-size: 36px;
+    font-size: 32px;
+    order: 1;
+    display: block;
+    margin-bottom: 8px;
   }
 
   .hero-title {
-    font-size: 11px;
+    font-size: 10px;
+    order: 2;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .hero-photo-wrap {
+    order: 3;
+    margin: 0 auto 20px;
   }
 
   .hero-pitch {
     font-size: 15px;
+    order: 4;
+    display: block;
+    margin-bottom: 24px;
+    text-align: center;
   }
 
   .hero-actions {
     justify-content: center;
     flex-direction: column;
     align-items: center;
+    order: 5;
+  }
+
+  .hero-tags {
+    order: 6;
+    margin-top: 20px;
+  }
+
+  .hero-infos {
+    order: 7;
+    align-items: center;
+    margin-top: 12px;
   }
 
   .btn-primary, .btn-secondary, .btn-download {
